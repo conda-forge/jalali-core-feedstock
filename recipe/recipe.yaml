@@ -1,0 +1,44 @@
+schema_version: 1
+
+context:
+  version: "1.0.1"
+
+package:
+  name: jalali-core
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/j/jalali-core/jalali_core-${{ version }}.tar.gz
+  sha256: 980e8d9485e188f5d4396c586e8b6f81e926af6feef2325af42f3e0729c46be3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - jalali_core
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: a Gregorian to Jalali and inverse date convertor
+  license: LGPL-2.1-only
+  license_file: LICENSE
+  homepage: https://github.com/slashmili/jalali-core
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
