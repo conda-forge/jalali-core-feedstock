@@ -5,7 +5,7 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/jalali-core-fee
 
 Home: https://github.com/slashmili/jalali-core
 
-Package license: LGPLLR
+Package license: LGPL-2.1-only
 
 Summary: a Gregorian to Jalali and inverse date convertor
 
